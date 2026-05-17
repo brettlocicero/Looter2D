@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ItemObject : MonoBehaviour
 {
@@ -23,7 +24,9 @@ public class ItemObject : MonoBehaviour
 
 	void LookAtMouse() 
 	{
-		lookDir = Input.mousePosition - Camera.main.WorldToScreenPoint(pivotPoint.transform.position);
+		Vector3 mousePos = Mouse.current.position.ReadValue();
+
+		lookDir = mousePos - Camera.main.WorldToScreenPoint(pivotPoint.transform.position);
 		float angle = Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg;
 		pivotPoint.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
 		

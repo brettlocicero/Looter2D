@@ -6303,7 +6303,7 @@ GameObject:
   - component: {fileID: 5619580100994508786}
   - component: {fileID: 4272567503251481318}
   - component: {fileID: 4404766762345702958}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Hell Knight
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -6378,7 +6378,7 @@ MonoBehaviour:
   m_ComponentVersion: 2
   m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.388
+  m_FalloffIntensity: 0.724
   m_Color: {r: 1, g: 0, b: 0, a: 0.5686275}
   m_Intensity: 0.5
   m_LightVolumeIntensity: 1

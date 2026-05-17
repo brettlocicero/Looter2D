@@ -22,7 +22,7 @@ public class WeaponObject : ItemObject
     void AttackHandler() 
     {
         counter += Time.deltaTime;
-        if (Input.GetMouseButton(0) && counter >= weaponSO.attackRate)
+        if (InputManager.Inputs.Player.Attack.IsPressed() && counter >= weaponSO.attackRate)
             Attack();
     }
     
@@ -41,6 +41,8 @@ public class WeaponObject : ItemObject
     void SpawnProjectile() 
     {
         ProjectileObject projObj = Instantiate(weaponSO.projectileSO.projObj, fireSpot.position, fireSpot.rotation);
+        projObj.InitProjectile(weaponSO);
+        
         projObj.GetComponent<Rigidbody2D>().AddForce(lookDir.normalized * weaponSO.projectileForce);
         projObj.DestroySelf(weaponSO.projectileSO.projLife, weaponSO.projectileSO.projLife);
     }

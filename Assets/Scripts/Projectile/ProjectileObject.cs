@@ -3,20 +3,25 @@ using UnityEngine;
 
 public class ProjectileObject : MonoBehaviour
 {
-    [SerializeField] int damage = 10;
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] ParticleSystem particleTrails;
     [SerializeField] string targetTag = "Enemy";
     [SerializeField] bool collideWithGround = true;
 
+    WeaponSO weaponSO;
     bool destroyed = false;
+
+    public void InitProjectile(WeaponSO weapon)
+    {
+        weaponSO = weapon;
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if ((other.CompareTag(targetTag) || other.CompareTag("ProjCollidable")) && !destroyed && collideWithGround) 
         {
-            Debug.Log(targetTag + " took " + damage + " damage.");
-            other.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
+            int dmg = Random.Range(weaponSO.damageRange.x, weaponSO.damageRange.y);
+            other.GetComponent<EnemyAI>().TakeDamage(dmg, weaponSO.knockback);
             DestroySelf(0f, 3f);
         }
     }

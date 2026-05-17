@@ -70,7 +70,7 @@ GameObject:
   - component: {fileID: 4519612216127385769}
   - component: {fileID: 5189413927112446299}
   - component: {fileID: 1707841045100538954}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -192,9 +192,9 @@ MonoBehaviour:
   m_ComponentVersion: 2
   m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.388
+  m_FalloffIntensity: 0.589
   m_Color: {r: 1, g: 1, b: 1, a: 0.5686275}
-  m_Intensity: 0.18
+  m_Intensity: 0.1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 1
   m_ApplyToSortingLayers: 2b5f81bb00000000f93aeb170b1a5e8c
@@ -791,7 +791,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8665817918887605957}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: WeaponPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -916,7 +916,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3181249076307153614}
   - component: {fileID: 8380630096199778138}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1495,8 +1495,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3584930572926157522}
+  - component: {fileID: 7503093677951845537}
   - component: {fileID: 5702918561774735572}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Old Wood Staff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1519,6 +1520,25 @@ Transform:
   - {fileID: 8665817918887605957}
   m_Father: {fileID: 2368338165811571430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7503093677951845537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6322349156164275474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02cb5f92804e30e4cb55eb108933f14e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponObject
+  pivotPoint: {fileID: 8665817918887605957}
+  weaponSO: {fileID: 11400000, guid: 88745ad24971fe542a1012e9f7395bfb, type: 2}
+  fireSpot: {fileID: 3584930572926157522}
+  anim: {fileID: 8380630096199778138}
+  attackAnim: {fileID: 7400000, guid: f4820d2fa00db49428bb7cc0a1f35704, type: 2}
+  fireAudio: {fileID: 5702918561774735572}
+  castParticles: {fileID: 0}
 --- !u!82 &5702918561774735572
 AudioSource:
   m_ObjectHideFlags: 0
